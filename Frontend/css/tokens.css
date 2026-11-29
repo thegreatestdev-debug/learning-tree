@@ -1,0 +1,91 @@
+/*
+FILE: css/tokens.css
+PART: 1
+PURPOSE: Single source of truth for design tokens (colors, spacing, type sizes, radius, shadows, z-index). Contains CSS variables only, no selectors besides :root. Every other stylesheet must use these variables and never hard-code colors.
+DEPENDS ON: nothing
+USED BY: css/base.css, css/components.css, css/library.css, css/quiz.css, and every HTML page (linked first, before all other CSS)
+*/
+
+:root {
+  /* ---------- Brand colors ---------- */
+  --color-primary: #1b7f4b;          /* main green: buttons, links, highlights */
+  --color-primary-dark: #145f38;     /* hover / pressed state */
+  --color-primary-light: #e4f4ea;    /* soft backgrounds, badges */
+  --color-secondary: #3b4a5a;        /* secondary buttons, subdued UI */
+  --color-secondary-dark: #2a3541;
+  --color-secondary-light: #e9edf1;
+
+  /* ---------- Neutral colors ---------- */
+  --color-bg: #f6f8f7;               /* page background */
+  --color-surface: #ffffff;          /* cards, navbar, modals, inputs */
+  --color-border: #d5dbd8;
+  --color-text: #1c2421;
+  --color-text-muted: #5b6761;
+  --color-text-on-primary: #ffffff;  /* text on primary/secondary buttons */
+  --color-overlay: rgba(0, 0, 0, 0.5); /* modal backdrop */
+
+  /* ---------- Status colors (toasts, form errors, quiz marking) ---------- */
+  --color-success: #1b7f4b;
+  --color-success-light: #e4f4ea;
+  --color-error: #c0392b;
+  --color-error-light: #fbe9e7;
+  --color-warning: #b26a00;
+  --color-warning-light: #fff3d6;
+  --color-info: #1f6fb2;
+  --color-info-light: #e3f0fa;
+
+  /* ---------- Focus ring (keyboard accessibility) ---------- */
+  --color-focus: #1f6fb2;
+  --focus-ring: 0 0 0 3px rgba(31, 111, 178, 0.35);
+
+  /* ---------- Typography (system fonts only: zero font downloads) ---------- */
+  --font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --font-size-xs: 0.75rem;   /* 12px */
+  --font-size-sm: 0.875rem;  /* 14px */
+  --font-size-md: 1rem;      /* 16px: base, also stops iOS zooming into inputs */
+  --font-size-lg: 1.25rem;   /* 20px */
+  --font-size-xl: 1.5rem;    /* 24px */
+  --font-size-2xl: 2rem;     /* 32px */
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.25;
+  --line-height-base: 1.5;
+
+  /* ---------- Spacing scale ---------- */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.5rem;   /* 24px */
+  --space-6: 2rem;     /* 32px */
+  --space-7: 3rem;     /* 48px */
+
+  /* ---------- Shape ---------- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  /* ---------- Shadows (kept subtle: cheap on low-end GPUs) ---------- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.18);
+
+  /* ---------- Layout ---------- */
+  --container-max: 960px;
+  --tap-target-min: 44px;   /* minimum touch size for buttons and inputs */
+  --navbar-height: 56px;
+
+  /* ---------- Layering ---------- */
+  --z-navbar: 100;
+  --z-modal: 200;
+  --z-toast: 300;
+
+  /* ---------- Motion ---------- */
+  --transition-fast: 150ms ease;
+}

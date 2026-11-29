@@ -1,0 +1,150 @@
+/*
+FILE: css/base.css
+PART: 1
+PURPOSE: Global reset, mobile-first typography, page layout defaults and the .container class. Keeps pages light and readable on cheap phones. Uses only variables from tokens.css, no hard-coded colors.
+DEPENDS ON: css/tokens.css (must be linked BEFORE this file)
+USED BY: every HTML page (linked second, after tokens.css), css/components.css, css/library.css, css/quiz.css
+*/
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body,
+h1, h2, h3, h4, h5, h6,
+p, ul, ol, figure, blockquote {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding-left: var(--space-5);
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Form controls inherit the page font (browsers default to a different one) */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ---------- Page defaults ---------- */
+body {
+  min-height: 100vh;
+  font-family: var(--font-family);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-base);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+main {
+  display: block;
+  padding-block: var(--space-5);
+}
+
+/* ---------- Typography (mobile-first sizes) ---------- */
+h1, h2, h3, h4 {
+  line-height: var(--line-height-tight);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}
+
+h1 { font-size: var(--font-size-xl); margin-bottom: var(--space-4); }
+h2 { font-size: var(--font-size-lg); margin-bottom: var(--space-3); }
+h3 { font-size: var(--font-size-md); margin-bottom: var(--space-2); }
+
+p + p {
+  margin-top: var(--space-3);
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+a:hover {
+  color: var(--color-primary-dark);
+}
+
+small {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+code {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+}
+
+/* ---------- Accessibility ---------- */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Respect users who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Layout ---------- */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+/* ---------- Helpers ---------- */
+/* Makes the HTML "hidden" attribute always win, so scripts can show/hide with el.hidden */
+[hidden] {
+  display: none !important;
+}
+
+/* Visible to screen readers only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Larger screens: slightly bigger headings */
+@media (min-width: 600px) {
+  h1 { font-size: var(--font-size-2xl); }
+  h2 { font-size: var(--font-size-xl); }
+}
