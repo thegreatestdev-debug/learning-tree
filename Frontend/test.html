@@ -2,28 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Components test</title>
+  <title>Supabase test</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/components.css">
 </head>
 <body>
-  <header class="navbar">
-    <div class="container navbar-inner">
-      <a class="navbar-brand" href="#">Learning Tree</a>
-    </div>
-  </header>
-  <main class="container">
-    <div class="card">
-      <h2>Card</h2>
-      <input class="input" placeholder="Email">
-      <p>
-        <button class="btn btn-primary">Primary</button>
-        <button class="btn btn-secondary">Secondary</button>
-      </p>
-    </div>
-  </main>
+  <h1>Supabase test</h1>
+  <script type="module">
+    console.log("1. test page script is running");
+    import { supabase } from "./js/core/supabase.js";
+    console.log("2. supabase.js loaded");
+    const { data, error } = await supabase.auth.getSession();
+    console.log("3. session:", data, "error:", error);
+  </script>
 </body>
 </html>
