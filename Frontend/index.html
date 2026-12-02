@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!--
+FILE: index.html
+PART: 1
+PURPOSE: Public landing page of Learning Tree. Visitors who are not logged in see a short welcome with Log in and Sign up buttons. Visitors who are already logged in are sent straight to the dashboard. The content stays hidden until that check finishes, so a logged-in student never sees a flash of the landing page.
+DEPENDS ON: css/tokens.css, css/base.css, css/components.css, js/core/auth.js, js/core/ui.js
+USED BY: entry point of the site (opened first by every visitor); linked from the brand link in js/core/ui.js
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learning Tree: find your course, read the notes, take the quiz.">
+  <title>Learning Tree</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <main class="container" id="landing" hidden>
+    <section class="card" style="margin-top: var(--space-6); text-align: center;">
+      <h1>Learning Tree</h1>
+      <p>Find your course, read or download the notes, take a quiz and see your score. Free, light and made for your phone.</p>
+      <p style="margin-top: var(--space-5);">
+        <a class="btn btn-primary" href="pages/signup.html">Sign up</a>
+        <a class="btn btn-secondary" href="pages/login.html">Log in</a>
+      </p>
+    </section>
+  </main>
+
+  <noscript>
+    <main class="container">
+      <p>Learning Tree needs JavaScript. Please turn it on in your browser settings.</p>
+    </main>
+  </noscript>
+
+  <script type="module">
+    import { getCurrentUser } from "./js/core/auth.js";
+    import { renderNavbar } from "./js/core/ui.js";
+
+    let user = null;
+    try {
+      user = await getCurrentUser();
+    } catch (err) {
+      user = null;
+    }
+
+    if (user) {
+      // Already logged in: skip the landing page.
+      window.location.replace("pages/dashboard.html");
+    } else {
+      await renderNavbar();
+      document.getElementById("landing").hidden = false;
+    }
+  </script>
+</body>
+</html>
