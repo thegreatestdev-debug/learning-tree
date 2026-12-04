@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!--
+FILE: pages/dashboard.html
+PART: 1
+PURPOSE: Dashboard markup for logged-in users: a welcome title, the courses the student is enrolled in, the most recent quiz scores, and quick links. It has no logic of its own: js/core/dashboard-page.js protects the page, fills the lists and shows the lecturer links when allowed.
+DEPENDS ON: css/tokens.css, css/base.css, css/components.css, js/core/dashboard-page.js
+USED BY: the navbar and brand link (js/core/ui.js), js/core/login-page.js, js/core/signup-page.js, js/core/guard.js (redirect target) and index.html send users here
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard - Learning Tree</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <style>
+    /* Page-only layout, built from tokens. */
+    .dash-grid { display: grid; gap: var(--space-4); margin-top: var(--space-4); }
+    .dash-list { margin: 0; padding: 0; list-style: none; }
+    .dash-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); padding: var(--space-3) 0; border-top: 1px solid var(--color-border); }
+    .dash-item:first-child { border-top: 0; }
+    .dash-meta { color: var(--color-text-muted); font-size: var(--font-size-sm); }
+    .dash-links { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+    .dash-muted { color: var(--color-text-muted); }
+    @media (min-width: 700px) {
+      .dash-grid { grid-template-columns: 1fr 1fr; }
+      .dash-wide { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1 id="welcome-title">Dashboard</h1>
+
+    <div class="dash-grid">
+      <section class="card" aria-labelledby="courses-heading">
+        <h2 id="courses-heading">My courses</h2>
+        <p id="courses-loading" class="dash-muted">Loading your courses...</p>
+        <ul id="courses-list" class="dash-list" hidden></ul>
+        <p id="courses-empty" class="dash-muted" hidden>You are not enrolled in any course yet.</p>
+      </section>
+
+      <section class="card" aria-labelledby="scores-heading">
+        <h2 id="scores-heading">Recent quiz scores</h2>
+        <p id="scores-loading" class="dash-muted">Loading your scores...</p>
+        <ul id="scores-list" class="dash-list" hidden></ul>
+        <p id="scores-empty" class="dash-muted" hidden>No quizzes taken yet. Open a course to find one.</p>
+      </section>
+
+      <section class="card dash-wide" aria-labelledby="links-heading">
+        <h2 id="links-heading">Quick links</h2>
+        <div class="dash-links">
+          <a class="btn btn-primary" href="courses.html">Browse courses</a>
+          <span id="staff-links" class="dash-links" hidden>
+            <a class="btn btn-secondary" href="upload-material.html">Upload material</a>
+            <a class="btn btn-secondary" href="quiz-builder.html">Quiz builder</a>
+          </span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <noscript>
+    <main class="container"><p>Learning Tree needs JavaScript. Please turn it on in your browser settings.</p></main>
+  </noscript>
+
+  <script type="module" src="../js/core/dashboard-page.js"></script>
+</body>
+</html>

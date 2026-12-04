@@ -1,37 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>UI test</title>
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/components.css">
-</head>
+<head><meta charset="UTF-8"><title>Guard test</title><link rel="icon" href="data:,"></head>
 <body>
-  <main class="container">
-    <h1>UI test</h1>
-    <p>
-      <button class="btn btn-primary" id="t-ok" type="button">Success toast</button>
-      <button class="btn btn-secondary" id="t-err" type="button">Error toast</button>
-      <button class="btn btn-primary" id="m-open" type="button">Open modal</button>
-    </p>
-  </main>
-  <div class="modal" id="demo-modal" hidden>
-    <div class="modal-content">
-      <h2>Modal works</h2>
-      <p>Press Esc, click outside the box, or use the button.</p>
-      <button class="btn btn-primary" id="m-close" type="button">Close</button>
-    </div>
-  </div>
+  <h1>Guard test: you can see this</h1>
   <script type="module">
-    import { renderNavbar, showToast, openModal, closeModal } from "./js/core/ui.js";
-    await renderNavbar();
-    document.getElementById("t-ok").onclick = () => showToast("Saved <b>fine</b>", "success");
-    document.getElementById("t-err").onclick = () => showToast("Something failed", "error");
-    document.getElementById("m-open").onclick = () => openModal("demo-modal");
-    document.getElementById("m-close").onclick = () => closeModal("demo-modal");
+    import { requireRole } from "./js/core/guard.js";
+    await requireRole("lecturer");
+    document.body.insertAdjacentHTML("beforeend", "<p>lecturer page allowed</p>");
   </script>
 </body>
 </html>
