@@ -1,0 +1,72 @@
+<!--
+FILE: pages/upload-material.html
+PART: 2
+PURPOSE: Lecturer/admin-only upload form. Uploads a file to the "materials" Storage bucket, then inserts a row into the materials table for the given course.
+DEPENDS ON: css/tokens.css, css/base.css, css/components.css, css/library.css, js/core/supabase.js, js/core/guard.js, js/core/ui.js, js/library/upload-material.js
+USED BY: pages/course.html (Upload material button)
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upload material · Learning Tree</title>
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/library.css" />
+</head>
+<body>
+  <header id="navbar-root"></header>
+
+  <main class="container lib-page">
+    <h1 class="lib-page-title">Upload material</h1>
+    <p class="lib-page-subtitle" id="lib-course-label">Add a note or file to this course.</p>
+
+    <p id="lib-error" class="lib-error" role="alert" hidden></p>
+
+    <form id="lib-upload-form" class="lib-form" novalidate>
+      <div class="lib-field">
+        <label class="lib-label" for="lib-material-title">Title</label>
+        <input
+          type="text"
+          id="lib-material-title"
+          class="input"
+          placeholder="e.g. Week 1 — Python Basics"
+          maxlength="200"
+          required
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="lib-field">
+        <label class="lib-label" for="lib-material-type">Type</label>
+        <select id="lib-material-type" class="input" required>
+          <option value="note">Note</option>
+          <option value="slides">Slides</option>
+          <option value="pdf">PDF</option>
+          <option value="video">Video</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+
+      <div class="lib-field">
+        <label class="lib-label" for="lib-material-file">File</label>
+        <input type="file" id="lib-material-file" required />
+        <span class="lib-field-hint">Max 25 MB. Uploaded to the "materials" bucket.</span>
+      </div>
+
+      <div class="lib-progress" id="lib-progress" hidden>
+        <div class="lib-progress-bar" id="lib-progress-bar"></div>
+      </div>
+
+      <div class="lib-form-actions">
+        <button type="submit" id="lib-submit" class="btn btn-primary">Upload material</button>
+        <a id="lib-cancel" class="btn btn-secondary" href="courses.html">Cancel</a>
+      </div>
+    </form>
+  </main>
+
+  <script type="module" src="../js/library/upload-material.js"></script>
+</body>
+</html>

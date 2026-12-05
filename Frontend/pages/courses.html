@@ -1,59 +1,49 @@
 <!--
-  FILE: pages/courses.html
-  PART: 2
-  PURPOSE: Library course list page. Provides the page shell (navbar mount, search bar, loading/empty/error slots, course grid) and loads the Part 2 page script that fetches courses and handles search.
-  DEPENDS ON: ../css/tokens.css, ../css/base.css, ../css/components.css, ../css/library.css, ../js/library/courses.js
-  USED BY: Navbar and dashboard links from Part 1 that point to the course list
+FILE: pages/courses.html
+PART: 2
+PURPOSE: Course list page for the Library. Shows a searchable grid of all courses; each card links to course.html?id=<course_id>.
+DEPENDS ON: css/tokens.css, css/base.css, css/components.css, css/library.css, js/core/supabase.js, js/core/guard.js, js/core/ui.js, js/library/courses.js
+USED BY: (navigation from dashboard / navbar)
 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Courses - Learning Tree</title>
-  <meta name="description" content="Browse all Learning Tree courses.">
-  <link rel="stylesheet" href="../css/tokens.css">
-  <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="../css/components.css">
-  <link rel="stylesheet" href="../css/library.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Courses · Learning Tree</title>
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/library.css" />
 </head>
 <body>
-  <div id="navbar"></div>
+  <header id="navbar-root"></header>
 
   <main class="container lib-page">
-    <div class="lib-head">
-      <h1 class="lib-heading">Courses</h1>
-      <p class="lib-subheading">Find a course, open it, and start learning.</p>
-    </div>
+    <h1 class="lib-page-title">Courses</h1>
+    <p class="lib-page-subtitle">Browse available courses and open one to see its materials and quizzes.</p>
 
-    <div class="lib-toolbar">
-      <div class="lib-search">
-        <span class="lib-search-icon" aria-hidden="true">&#128269;</span>
-        <label class="lib-search-icon-sr" for="lib-search" hidden>Search courses</label>
-        <input
-          class="input"
-          id="lib-search"
-          type="search"
-          name="q"
-          placeholder="Search by title or code"
-          autocomplete="off"
-          spellcheck="false"
-        >
-      </div>
-      <p class="lib-result-count" id="lib-result-count" aria-live="polite"></p>
-    </div>
+    <form class="lib-search" role="search" id="lib-search-form">
+      <input
+        type="text"
+        id="lib-search-input"
+        class="input lib-search-input"
+        placeholder="Search courses by title or code…"
+        aria-label="Search courses"
+        autocomplete="off"
+      />
+      <button type="button" id="lib-search-clear" class="lib-search-clear" aria-label="Clear search">
+        Clear
+      </button>
+    </form>
 
-    <div class="lib-loading" id="lib-loading">Loading courses&hellip;</div>
+    <p id="lib-status" class="lib-loading" role="status" aria-live="polite">Loading courses…</p>
 
-    <div class="lib-error lib-is-hidden" id="lib-error" role="alert">
-      Could not load courses. Please try again.
-    </div>
+    <section id="lib-course-grid" class="lib-course-grid" aria-label="Course list" hidden></section>
 
-    <div class="lib-empty lib-is-hidden" id="lib-empty">
-      No courses match your search.
-    </div>
-
-    <ul class="lib-course-grid" id="lib-course-grid" hidden></ul>
+    <p id="lib-empty" class="lib-empty" hidden>
+      No courses match your search yet.
+    </p>
   </main>
 
   <script type="module" src="../js/library/courses.js"></script>

@@ -1,0 +1,60 @@
+<!--
+FILE: pages/course.html
+PART: 2
+PURPOSE: Course detail page. Shows a course's title, code, description, its downloadable materials, and its quizzes; lecturers/admins also see an "Upload material" action.
+DEPENDS ON: css/tokens.css, css/base.css, css/components.css, css/library.css, js/core/supabase.js, js/core/guard.js, js/core/ui.js, js/library/course.js
+USED BY: pages/courses.html (course cards), pages/dashboard.html (quick links)
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course · Learning Tree</title>
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/library.css" />
+</head>
+<body>
+  <header id="navbar-root"></header>
+
+  <main class="container lib-page">
+    <p id="lib-status" class="lib-loading" role="status" aria-live="polite">Loading course…</p>
+
+    <div id="lib-course-detail" hidden>
+      <header class="lib-course-header">
+        <span id="lib-course-code" class="lib-course-code" hidden></span>
+        <h1 id="lib-course-title" class="lib-page-title"></h1>
+        <p id="lib-course-desc" class="lib-course-header-desc" hidden></p>
+      </header>
+
+      <section class="lib-section" aria-labelledby="lib-materials-heading">
+        <div class="lib-section-head">
+          <h2 id="lib-materials-heading" class="lib-section-title">Materials</h2>
+          <a
+            id="lib-upload-link"
+            class="lib-link-btn"
+            href="#"
+            hidden
+          >Upload material</a>
+        </div>
+        <p id="lib-materials-empty" class="lib-empty" hidden>No materials have been uploaded yet.</p>
+        <ul id="lib-materials-list" class="lib-list" aria-label="Course materials"></ul>
+      </section>
+
+      <section class="lib-section" aria-labelledby="lib-quizzes-heading">
+        <div class="lib-section-head">
+          <h2 id="lib-quizzes-heading" class="lib-section-title">Quizzes</h2>
+        </div>
+        <p id="lib-quizzes-empty" class="lib-empty" hidden>No quizzes available for this course yet.</p>
+        <ul id="lib-quizzes-list" class="lib-list" aria-label="Course quizzes"></ul>
+      </section>
+    </div>
+
+    <p id="lib-error" class="lib-error" role="alert" hidden></p>
+  </main>
+
+  <script type="module" src="../js/library/course.js"></script>
+</body>
+</html>
