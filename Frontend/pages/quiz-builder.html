@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<!--
+FILE: pages/quiz-builder.html
+PART: 3
+PURPOSE: Quiz builder markup for lecturers and admins: choose a course, name the quiz, set the time limit and add multiple-choice questions with an explanation for each. It has no logic of its own: js/quiz/quiz-builder-page.js protects the page, fills the course list, adds and removes question cards from the template and saves everything.
+DEPENDS ON: css/tokens.css, css/base.css, css/components.css, css/quiz.css, js/quiz/quiz-builder-page.js
+USED BY: the navbar and dashboard quick links (Quiz builder), js/quiz/quiz-builder-page.js
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz builder - Learning Tree</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/quiz.css">
+</head>
+<body>
+  <main class="container quiz-narrow">
+    <h1>Quiz builder</h1>
+    <p class="quiz-muted">Create a quiz for one of your courses. Each question needs at least two options, one correct answer and an explanation.</p>
+
+    <p id="form-message" class="quiz-message" role="alert" hidden></p>
+
+    <section id="saved-box" class="card quiz-message-success quiz-message" hidden>
+      <h2>Quiz saved</h2>
+      <p>Students can now take it.</p>
+      <p class="quiz-actions">
+        <a class="btn btn-primary" id="quiz-link" href="#">Open the quiz</a>
+        <a class="btn btn-secondary" href="quiz-builder.html">Build another quiz</a>
+      </p>
+    </section>
+
+    <form id="builder-form" class="card" method="post" action="#" novalidate>
+      <div class="quiz-field">
+        <label for="course-select">Course</label>
+        <select class="input" id="course-select" name="course" required>
+          <option value="">Loading courses...</option>
+        </select>
+      </div>
+
+      <div class="quiz-row">
+        <div class="quiz-field">
+          <label for="quiz-title">Quiz title</label>
+          <input class="input" id="quiz-title" name="title" type="text" maxlength="120" placeholder="e.g. Python Basics Quiz" required>
+        </div>
+        <div class="quiz-field">
+          <label for="time-limit">Time limit (minutes)</label>
+          <input class="input" id="time-limit" name="time_limit" type="number" inputmode="numeric" min="0" max="180" step="1" placeholder="e.g. 10">
+          <small>Leave empty or 0 for no time limit.</small>
+        </div>
+      </div>
+
+      <h2>Questions</h2>
+      <div id="questions-container"></div>
+
+      <div class="quiz-actions">
+        <button class="btn btn-secondary" id="add-question-btn" type="button">Add question</button>
+        <button class="btn btn-primary" id="save-btn" type="submit">Save quiz</button>
+      </div>
+    </form>
+  </main>
+
+  <!-- One question card. quiz-builder-page.js clones this for every question. -->
+  <template id="question-template">
+    <article class="card quiz-question-card" data-question>
+      <div class="quiz-question-head">
+        <h3 data-field="heading">Question</h3>
+        <button class="btn btn-secondary quiz-remove" type="button" data-action="remove" aria-label="Remove this question">Remove</button>
+      </div>
+
+      <div class="quiz-field">
+        <span class="quiz-label">Question text</span>
+        <textarea class="input quiz-textarea" data-field="text" maxlength="500" aria-label="Question text" placeholder="Type the question"></textarea>
+      </div>
+
+      <div class="quiz-field">
+        <span class="quiz-label">Answer options (tick the correct one)</span>
+        <div class="quiz-option-row">
+          <input type="radio" data-field="correct" aria-label="Option A is the correct answer">
+          <input class="input" type="text" data-field="option" maxlength="200" aria-label="Option A" placeholder="Option A">
+        </div>
+        <div class="quiz-option-row">
+          <input type="radio" data-field="correct" aria-label="Option B is the correct answer">
+          <input class="input" type="text" data-field="option" maxlength="200" aria-label="Option B" placeholder="Option B">
+        </div>
+        <div class="quiz-option-row">
+          <input type="radio" data-field="correct" aria-label="Option C is the correct answer">
+          <input class="input" type="text" data-field="option" maxlength="200" aria-label="Option C" placeholder="Option C (optional)">
+        </div>
+        <div class="quiz-option-row">
+          <input type="radio" data-field="correct" aria-label="Option D is the correct answer">
+          <input class="input" type="text" data-field="option" maxlength="200" aria-label="Option D" placeholder="Option D (optional)">
+        </div>
+      </div>
+
+      <div class="quiz-field">
+        <span class="quiz-label">Explanation</span>
+        <textarea class="input quiz-textarea" data-field="explanation" maxlength="500" aria-label="Explanation" placeholder="Why is this the right answer? Students see it on the results page."></textarea>
+      </div>
+    </article>
+  </template>
+
+  <noscript>
+    <main class="container"><p>Learning Tree needs JavaScript. Please turn it on in your browser settings.</p></main>
+  </noscript>
+
+  <script type="module" src="../js/quiz/quiz-builder-page.js"></script>
+</body>
+</html>

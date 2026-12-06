@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!--
+FILE: pages/quiz.html
+PART: 3
+PURPOSE: Quiz-taking markup: an intro screen with a Start button, then one question at a time with a progress bar, a countdown timer, Back, Next and Submit. It has no logic of its own: js/quiz/quiz-page.js protects the page, loads the quiz from quiz.html?id=, builds the answer options, runs the timer, marks the answers, saves the attempt and redirects to results.html?attempt=.
+DEPENDS ON: css/tokens.css, css/base.css, css/components.css, css/quiz.css, js/quiz/quiz-page.js
+USED BY: Part 2's course page (links to quiz.html?id=), js/quiz/quiz-builder-page.js ("Open the quiz" link), js/quiz/quiz-page.js
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz - Learning Tree</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/quiz.css">
+</head>
+<body>
+  <main class="container quiz-narrow">
+    <div class="quiz-header">
+      <h1 id="quiz-heading">Quiz</h1>
+      <span id="quiz-timer" class="quiz-timer" role="timer" hidden>00:00</span>
+    </div>
+
+    <p id="status-message" class="quiz-message quiz-message-error" role="alert" hidden></p>
+
+    <p id="quiz-loading" class="quiz-empty">Loading quiz...</p>
+
+    <!-- Intro screen: the timer starts only when the student clicks Start. -->
+    <section id="intro-box" class="card" hidden>
+      <h2>Before you start</h2>
+      <p id="intro-info" class="quiz-muted"></p>
+      <p>Pick one answer for each question. You can go back and change an answer until you submit.</p>
+      <p class="quiz-actions">
+        <button class="btn btn-primary" id="start-btn" type="button">Start quiz</button>
+        <a class="btn btn-secondary" href="dashboard.html">Back to dashboard</a>
+      </p>
+    </section>
+
+    <!-- Question screen -->
+    <section id="quiz-area" hidden>
+      <p id="progress-text" class="quiz-progress-text">Question 1 of 1</p>
+      <div class="quiz-progress" aria-hidden="true"><div id="progress-fill" class="quiz-progress-fill"></div></div>
+
+      <div class="card">
+        <p id="question-text" class="quiz-question-text"></p>
+        <ul id="options-list" class="quiz-options"></ul>
+
+        <div class="quiz-nav">
+          <button class="btn btn-secondary" id="back-btn" type="button">Back</button>
+          <button class="btn btn-primary" id="next-btn" type="button">Next</button>
+          <button class="btn btn-primary" id="submit-btn" type="button" hidden>Submit</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <noscript>
+    <main class="container"><p>Learning Tree needs JavaScript. Please turn it on in your browser settings.</p></main>
+  </noscript>
+
+  <script type="module" src="../js/quiz/quiz-page.js"></script>
+</body>
+</html>

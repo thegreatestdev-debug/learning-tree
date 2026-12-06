@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!--
+FILE: pages/results.html
+PART: 3
+PURPOSE: Results markup: the score (for example 4 / 5 and a percentage), then every question with the correct answer, the student's own answer when it is known, and the explanation. It has no logic of its own: js/quiz/results-page.js protects the page, loads results.html?attempt=, builds the question list and sets the Retake link.
+DEPENDS ON: css/tokens.css, css/base.css, css/components.css, css/quiz.css, js/quiz/results-page.js
+USED BY: js/quiz/quiz-page.js (redirects here after submitting), the dashboard "Recent quiz scores" links (js/core/dashboard-page.js), js/quiz/results-page.js
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Results - Learning Tree</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/quiz.css">
+</head>
+<body>
+  <main class="container quiz-narrow">
+    <h1 id="results-heading">Results</h1>
+
+    <p id="status-message" class="quiz-message quiz-message-error" role="alert" hidden></p>
+
+    <p id="results-loading" class="quiz-empty">Loading results...</p>
+
+    <!-- Score card -->
+    <section id="score-card" class="card quiz-score" hidden>
+      <span id="score-number" class="quiz-score-number">0 / 0</span>
+      <p id="score-percent" class="quiz-muted"></p>
+      <p id="score-summary"></p>
+      <p class="quiz-actions">
+        <a class="btn btn-primary" id="retake-link" href="dashboard.html">Retake quiz</a>
+        <a class="btn btn-secondary" href="dashboard.html">Back to dashboard</a>
+      </p>
+    </section>
+
+    <!-- Question-by-question review -->
+    <section id="review-box" hidden>
+      <h2>Review your answers</h2>
+      <p id="answers-note" class="quiz-muted" hidden>Your own answers are only shown right after you take the quiz. Here are the correct answers and explanations.</p>
+      <ol id="result-list" class="quiz-result-list"></ol>
+    </section>
+  </main>
+
+  <noscript>
+    <main class="container"><p>Learning Tree needs JavaScript. Please turn it on in your browser settings.</p></main>
+  </noscript>
+
+  <script type="module" src="../js/quiz/results-page.js"></script>
+</body>
+</html>
