@@ -4,7 +4,8 @@ A lightweight learning platform where lecturers publish courses, materials
 and quizzes, and students learn, take quizzes and review their results.
 
 **Live demo:** https://learning-tree.kaliattutey.workers.dev
-<img width="888" height="458" alt="Screenshot 2026-12-21 173150" src="https://github.com/user-attachments/assets/9c58d57d-8df6-4e16-a52a-308703b7b6fb" />
+<img width="904" height="456" alt="Screenshot 2026-12-21 173721" src="https://github.com/user-attachments/assets/da3318c9-b40c-4a19-ba0b-00938e66c158" />
+
 
 
 ## Features
